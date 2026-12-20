@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Qur'an Digital — RISS TEAM PROJECT</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0c0a18;
+  --bgGrad1:#2a1a52;
+  --bgGrad2:#100b22;
+  --surface:#17122c;
+  --surface2:#211a3d;
+  --surface3:#2a2149;
+  --text:#f3f0fa;
+  --muted:#a89fc4;
+  --accent:#f0b44c;
+  --accentDark:#a87722;
+  --accentText:#1a1206;
+  --violet:#a855f7;
+  --border:rgba(255,255,255,.09);
+  --cardShadow:0 8px 24px rgba(0,0,0,.32);
+  --arabSize:28px;
+  --numBg:#0e0a1c;
+  --numText:#ffffff;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#faf6ee;
+  --bgGrad1:#fffaf0;
+  --bgGrad2:#fffaf0;
+  --surface:#ffffff;
+  --surface2:#f5efe2;
+  --surface3:#ece4d3;
+  --text:#1c1408;
+  --muted:#7a6b52;
+  --accent:#c98b2b;
+  --accentDark:#8f5f16;
+  --accentText:#1a1206;
+  --border:#eadfca;
+  --cardShadow:0 4px 14px rgba(50,35,10,.07);
+  --numBg:#1c1408;
+  --numText:#ffffff;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{
+  overflow-x:clip;
+  scroll-behavior:smooth;
+  scroll-padding-bottom:130px;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:clip;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(130px + env(safe-area-inset-bottom,0px));
+}
+button{font-family:inherit;color:inherit;}
+svg{display:block;}
+
+/* ================= SPLASH / POSTER (KOMPAK, TIDAK SELEBAR LAYAR) ================= */
+.splashOverlay{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  background:rgba(7,5,15,.82);
+  backdrop-filter:blur(6px);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  transition:opacity .3s ease, visibility .3s ease;
+}
+.splashOverlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.splashCard{
+  width:calc(100% - 8px);
+  max-width:340px;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  margin:auto;
+  background:linear-gradient(165deg, rgba(30,19,60,.97), rgba(14,9,28,.98));
+  border:1px solid rgba(168,85,247,.35);
+  border-radius:24px;
+  padding:18px 16px 16px;
+  text-align:center;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 0 30px rgba(168,85,247,.22),
+    0 18px 48px rgba(0,0,0,.6);
+  position:relative;
+}
+.splashSkip{
+  position:absolute;top:10px;right:10px;
+  width:28px;height:28px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.25);
+  color:#cfc4e8;font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.splashTopBadge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(168,85,247,.16);
+  border:1px solid rgba(168,85,247,.45);
+  color:#e9d5ff;font-size:9px;font-weight:700;
+  letter-spacing:.7px;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.splashTopBadge span.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#c084fc;box-shadow:0 0 8px #c084fc;
+  animation:pulseDot 1.5s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.4);opacity:.55;}
+}
+.splashLogoWrap{
+  width:96px;height:96px;margin:0 auto 10px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.splashLogoWrap::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:radial-gradient(circle, rgba(168,85,247,.45), transparent 70%);
+  filter:blur(10px);z-index:0;
+}
+.splashLogoWrap img,
+.splashLogoWrap svg.logoFallback{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:1;
+  box-shadow:0 0 0 2px rgba(255,255,255,.12), 0 0 20px rgba(168,85,247,.5);
+}
+.splashTitle{
+  margin:2px 0 1px;font-size:18px;font-weight:800;letter-spacing:.3px;
+  background:linear-gradient(180deg,#ffffff 0%,#d8c7ff 45%,#a855f7 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.splashSub{
+  font-size:9px;font-weight:700;letter-spacing:1.6px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:8px;
+}
+.splashDivider{
+  width:64%;height:1px;margin:0 auto 8px;
+  background:linear-gradient(90deg, transparent, rgba(168,85,247,.7), rgba(240,180,76,.7), transparent);
+}
+.splashMsg{
+  font-size:11.3px;line-height:1.62;color:#cfc4e8;margin:0 0 8px;
+}
+.splashQuote{
+  background:rgba(168,85,247,.12);
+  border:1px solid rgba(168,85,247,.28);
+  border-radius:11px;padding:8px 10px;
+  font-size:10.5px;line-height:1.55;color:#eadcff;
+  margin:8px 0 10px;font-style:italic;
+}
+.splashSupportRow{
+  display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;
+}
+.splashMiniBtn{
+  padding:7px 11px;border-radius:9px;
+  border:1px solid rgba(168,85,247,.4);
+  background:rgba(168,85,247,.14);
+  color:#f3e8ff;font-size:10.5px;font-weight:600;cursor:pointer;
+}
+.splashMiniBtn:active{transform:scale(.96);}
+.splashEnterBtn{
+  width:100%;padding:12px 14px;border-radius:13px;border:none;
+  background:linear-gradient(135deg,#a855f7 0%,#7c3aed 60%,#f0b44c 150%);
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(124,58,237,.4);
+}
+.splashEnterBtn:active{transform:scale(.98);}
+
+/* ================= APP BANNER ================= */
+.appBanner{
+  background:linear-gradient(135deg,var(--bgGrad1) 0%,var(--bgGrad2) 100%);
+  padding:16px 16px 14px;
+  border-bottom-left-radius:26px;border-bottom-right-radius:26px;
+  position:relative;
+}
+:root[data-theme="light"] .appBanner{border-bottom:1px solid var(--border);}
+.topRow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.greetSub{font-size:12px;color:rgba(255,255,255,.72);letter-spacing:.1px;}
+:root[data-theme="light"] .greetSub{color:var(--muted);}
+.greetTitle{margin:2px 0 0;font-size:21px;font-weight:700;letter-spacing:-.3px;}
+.topActions{display:flex;gap:8px;flex-shrink:0;}
+.circleBtn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.28);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:#fff;transition:.15s;
+}
+:root[data-theme="light"] .circleBtn{
+  background:#fff;border-color:var(--border);color:#1c1408;box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+.circleBtn:active{transform:scale(.95);}
+.circleBtn svg{width:18px;height:18px;}
+
+/* Last Read Card */
+.lastRead{
+  margin-top:16px;background:rgba(38,26,74,.7);
+  border:1px solid rgba(255,255,255,.1);border-radius:18px;
+  padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+:root[data-theme="light"] .lastRead{
+  background:#fff;border-color:var(--border);box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+.playSquare{
+  width:44px;height:44px;border-radius:13px;
+  background:var(--accent);color:var(--accentText);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.playSquare svg{width:18px;height:18px;margin-left:2px;}
+.lastReadInfo{flex:1;min-width:0;}
+.lastReadInfo .sub{font-size:11px;color:rgba(255,255,255,.68);}
+:root[data-theme="light"] .lastReadInfo .sub{color:var(--muted);}
+.lastReadInfo .title{
+  font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;
+}
+.chev{opacity:.8;flex-shrink:0;}
+
+/* Juz Pills */
+.juzPills{
+  display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;margin:0 -16px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.juzPills::-webkit-scrollbar{display:none;}
+.pill{
+  padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+  color:rgba(255,255,255,.88);
+  font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0;
+}
+:root[data-theme="light"] .pill{background:#fff;border-color:var(--border);color:#4a3d22;}
+.pill.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);}
+
+/* Container */
+.container{max-width:680px;margin:0 auto;padding:14px 16px 48px;}
+
+/* Search */
+.searchBox{margin-bottom:12px;}
+.searchBox input{
+  width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:13.5px;outline:none;
+}
+.searchBox input::placeholder{color:var(--muted);}
+.searchBox input:focus{border-color:var(--accent);}
+.sectionMeta{font-size:12px;color:var(--muted);margin:0 2px 10px;font-weight:500;}
+
+/* Surah Card */
+.surahCard{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;
+  cursor:pointer;box-shadow:var(--cardShadow);transition:transform .12s;
+  overflow:hidden;
+}
+.surahCard:active{transform:scale(.985);}
+.surahNum{
+  width:42px;height:42px;border-radius:13px;
+  background:var(--numBg);color:var(--numText);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;flex-shrink:0;
+}
+:root:not([data-theme="light"]) .surahNum{background:var(--accent);color:var(--accentText);}
+.surahMid{flex:1;min-width:0;}
+.surahLatin{font-weight:700;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.surahMeaning{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.surahBadges{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.badge{
+  font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;
+  background:var(--surface2);color:var(--muted);border:1px solid var(--border);white-space:nowrap;
+}
+:root:not([data-theme="light"]) .badge.makki{background:rgba(240,180,76,.14);color:var(--accent);border-color:transparent;}
+:root:not([data-theme="light"]) .badge.madani{background:rgba(255,255,255,.06);color:#d9d0ea;border-color:transparent;}
+.surahRight{display:flex;align-items:center;gap:6px;flex-shrink:0;max-width:46%;}
+.surahArab{
+  font-family:'Amiri',serif;font-size:clamp(16px,4.4vw,20px);color:var(--text);
+  direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+:root:not([data-theme="light"]) .surahArab{color:var(--accent);}
+.starBtn{background:none;border:none;padding:4px;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;flex-shrink:0;}
+.starBtn.on{color:var(--accent);}
+
+/* States */
+.empty,.loading,.err{text-align:center;padding:36px 16px;font-size:13.5px;color:var(--muted);}
+.err{color:#ff7b72;}
+.retryBtn{
+  margin-top:12px;padding:9px 18px;border-radius:10px;
+  border:1px solid var(--accent);background:none;color:var(--accent);
+  font-weight:600;cursor:pointer;font-size:13px;
+}
+
+/* Bottom Nav */
+.bottomNav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));
+  display:flex;justify-content:space-around;
+  backdrop-filter:blur(12px);
+  box-shadow:0 -6px 20px rgba(0,0,0,.28);
+}
+.navItem{
+  flex:1;background:none;border:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 4px;color:var(--muted);
+  font-size:10.5px;font-weight:600;letter-spacing:.4px;cursor:pointer;
+}
+.navItem svg{width:20px;height:20px;}
+.navItem.active{color:var(--accent);}
+
+/* Detail Surah */
+.detailTop{
+  display:flex;align-items:center;gap:10px;padding:14px 16px 10px;
+  background:linear-gradient(135deg,var(--bgGrad1),var(--bgGrad2));
+  position:sticky;top:0;z-index:20;
+}
+:root[data-theme="light"] .detailTop{background:var(--surface);border-bottom:1px solid var(--border);}
+.backBtn{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);
+  color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;
+}
+:root[data-theme="light"] .backBtn{background:var(--surface2);border-color:var(--border);color:var(--text);}
+.detailTitle{font-size:16px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fontCtrl{display:flex;gap:6px;flex-shrink:0;}
+.fontCtrl button{
+  width:34px;height:34px;border-radius:9px;
+  border:1px solid var(--border);background:var(--surface2);
+  color:var(--text);font-weight:700;cursor:pointer;
+}
+.surahHead{text-align:center;padding:18px 10px 8px;}
+.surahHead .arabBig{font-family:'Amiri',serif;font-size:34px;color:var(--accent);}
+.surahHead .sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.bismillah{text-align:center;font-family:'Amiri',serif;font-size:25px;color:var(--accent);margin:12px 0 18px;}
+.ayatCard{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:15px;margin-bottom:12px;box-shadow:var(--cardShadow);
+}
+.ayatTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.ayatNo{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--accentText);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;flex-shrink:0;
+}
+.ayatActions{display:flex;gap:4px;}
+.ayatActions button{
+  background:var(--surface2);border:1px solid var(--border);
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;color:var(--text);
+}
+.ayatActions button.on{color:var(--accent);border-color:var(--accent);}
+.arabic{
+  font-family:'Amiri',serif;font-size:var(--arabSize);line-height:2.05;
+  text-align:right;direction:rtl;color:var(--text);overflow-wrap:break-word;
+}
+.latin{font-size:12px;color:var(--muted);font-style:italic;margin-top:9px;line-height:1.6;overflow-wrap:break-word;}
+.translation{font-size:13.5px;color:var(--text);margin-top:8px;line-height:1.65;overflow-wrap:break-word;}
+.translation.en{color:var(--muted);font-size:12.5px;}
+.tafsirBtn{font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;margin-top:8px;padding:0;font-weight:600;}
+.tafsirBox{
+  font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;
+  border-top:1px dashed var(--border);line-height:1.65;display:none;overflow-wrap:break-word;
+}
+.tafsirBox.show{display:block;}
+
+/* Sholat Page */
+.pageBanner{
+  background:linear-gradient(135deg,#2a1a52 0%,#100b22 100%);
+  padding:20px 18px 22px;
+  border-bottom-left-radius:24px;border-bottom-right-radius:24px;
+}
+:root[data-theme="light"] .pageBanner{background:linear-gradient(135deg,#fff5dc,#fffaf0);border-bottom:1px solid var(--border);}
+.pageBanner .kicker{font-size:11px;font-weight:600;letter-spacing:.8px;color:rgba(255,255,255,.75);text-transform:uppercase;}
+:root[data-theme="light"] .pageBanner .kicker{color:var(--muted);}
+.pageBanner h2{margin:4px 0 0;font-size:22px;font-weight:700;}
+.prayerMeta{font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--muted);margin:16px 2px 10px;text-transform:uppercase;}
+.prayerGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.prayerCard{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:16px;box-shadow:var(--cardShadow);min-width:0;
+}
+.prayerIcon{
+  width:38px;height:38px;border-radius:11px;
+  background:rgba(240,180,76,.14);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.prayerName{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.4px;}
+.prayerTime{font-size:clamp(21px,6vw,25px);font-weight:700;color:var(--accent);margin-top:3px;letter-spacing:.3px;}
+.sholatPanel{
+  margin-top:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:16px;box-shadow:var(--cardShadow);
+}
+.settingRow{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.settingRow:last-of-type{border-bottom:none;}
+.settingRow .lbl{font-size:14px;font-weight:600;}
+.settingRow .sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.toggle{
+  width:46px;height:26px;border-radius:999px;background:var(--surface3);
+  position:relative;cursor:pointer;border:1px solid var(--border);flex-shrink:0;transition:.2s;
+}
+.toggle.on{background:var(--accent);border-color:var(--accent);}
+.toggle::after{
+  content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;
+  border-radius:50%;background:#fff;transition:.2s;
+}
+.toggle.on::after{left:22px;background:var(--accentText);}
+.miniBtns{display:flex;gap:8px;flex-shrink:0;}
+.iconSq{
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);
+}
+.bigAction{
+  width:100%;margin-top:14px;padding:14px;border-radius:14px;border:none;
+  background:var(--accent);color:var(--accentText);
+  font-weight:700;font-size:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+}
+
+/* DEV Page */
+.devCard{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+  padding:24px 18px;text-align:center;box-shadow:var(--cardShadow);
+}
+.avatarLogoWrap{
+  width:112px;height:112px;border-radius:50%;margin:0 auto 14px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.avatarLogoWrap::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:radial-gradient(circle, rgba(168,85,247,.45), transparent 70%);
+  filter:blur(10px);z-index:0;
+}
+.avatarLogoWrap img,
+.avatarLogoWrap svg.logoFallback{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:1;
+  box-shadow:0 0 0 2px rgba(255,255,255,.14), 0 0 22px rgba(168,85,247,.45);
+}
+.devName{font-size:21px;font-weight:800;letter-spacing:.3px;}
+.devRole{font-size:13px;font-weight:600;color:var(--accent);margin-top:2px;}
+.devDesc{font-size:12.8px;color:var(--muted);line-height:1.7;margin:14px 0 0;}
+.socialBtn{
+  width:100%;margin-top:12px;padding:15px 16px;border-radius:16px;
+  border:1px solid var(--border);background:var(--surface);
+  display:flex;align-items:center;gap:12px;
+  font-weight:700;font-size:13.5px;cursor:pointer;
+  box-shadow:var(--cardShadow);text-align:left;
+}
+.socialBtn.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent);}
+.socialIcon{
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(240,180,76,.14);color:var(--accent);flex-shrink:0;
+}
+.socialBtn.primary .socialIcon{background:rgba(0,0,0,.14);color:var(--accentText);}
+.socialBtn .arrow{margin-left:auto;opacity:.75;flex-shrink:0;}
+
+/* Modals */
+.overlay{
+  position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);
+  backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;
+  padding:14px;overflow-y:auto;
+}
+.overlay.show{display:flex;}
+.modalCard{
+  width:100%;max-width:480px;
+  max-height:calc(100vh - 28px);
+  max-height:calc(100dvh - 28px);
+  overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+  padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 20px 50px rgba(0,0,0,.5);margin:auto;
+}
+.modalHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
+.modalHead h3{margin:0;font-size:17px;font-weight:700;}
+.closeX{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.optRow{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.optRow:last-child{border-bottom:none;}
+.selectBtn{
+  padding:9px 14px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:13px;font-weight:500;cursor:pointer;
+}
+.sliderWrap{display:flex;align-items:center;gap:10px;width:150px;}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;background:var(--surface3);outline:none;}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--accent);cursor:pointer;border:2px solid var(--surface);
+}
+.guideCard{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;}
+.guideCard h4{margin:0 0 6px;font-size:14px;color:var(--accent);font-weight:700;}
+.guideCard p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6;}
+.segItem{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:13px 15px;margin-bottom:8px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.segItem b{color:var(--accent);}
+.segItem > div{min-width:0;overflow-wrap:break-word;}
+.toast{
+  position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  left:50%;transform:translateX(-50%) translateY(10px);
+  background:var(--accent);color:var(--accentText);
+  padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:600;
+  z-index:210;opacity:0;pointer-events:none;transition:.2s;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (max-width:360px){
+  .topActions{gap:5px;}
+  .circleBtn{width:34px;height:34px;}
+  .container{padding-left:12px;padding-right:12px;}
+  .surahCard{padding:12px;gap:9px;}
+  .surahNum{width:36px;height:36px;border-radius:11px;font-size:13.5px;}
+  .prayerGrid{gap:9px;}
+  .prayerCard{padding:13px;}
+  .sliderWrap{width:110px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= OVERLAY POSTER (KOMPAK) ================= -->
+<div class="splashOverlay" id="splashOverlay">
+  <div class="splashCard">
+    <button class="splashSkip" onclick="closeSplash()">✕</button>
+    <div class="splashTopBadge"><span class="dot"></span> POWERED BY AI TECHNOLOGY</div>
+
+    <div class="splashLogoWrap">
+      <img id="splashLogoImg" src="logo.jpg" alt="RISS TEAM PROJECT" onerror="showFallbackLogo(this)">
+      <svg class="logoFallback" style="display:none" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgG" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#2c1559"/><stop offset="65%" stop-color="#140b2c"/><stop offset="100%" stop-color="#07040f"/>
+          </radialGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cfc6e6"/>
+            <stop offset="75%" stop-color="#9388b3"/><stop offset="100%" stop-color="#f3eefc"/>
+          </linearGradient>
+          <linearGradient id="purpGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe6a3"/><stop offset="100%" stop-color="#c98b2b"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="116" fill="url(#bgG)" stroke="url(#purpGlow)" stroke-width="5"/>
+        <circle cx="120" cy="120" r="106" fill="none" stroke="url(#metal)" stroke-width="2.2" stroke-dasharray="14 7"/>
+        <path d="M48 70 C28 105 28 145 50 180" fill="none" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M192 70 C212 105 212 145 190 180" fill="none" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M86 70 L98 48 L110 66 L120 42 L130 66 L142 48 L154 70 Z" fill="url(#metal)" stroke="#7c3aed" stroke-width="1.5"/>
+        <circle cx="120" cy="57" r="4.5" fill="#a855f7"/>
+        <circle cx="100" cy="61" r="2.8" fill="#e9d5ff"/>
+        <circle cx="140" cy="61" r="2.8" fill="#e9d5ff"/>
+        <text x="120" y="134" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="900" font-size="50" fill="url(#metal)" stroke="#7c3aed" stroke-width="1.2" letter-spacing="2">RISS</text>
+        <rect x="54" y="148" width="132" height="20" rx="5" fill="#1a0f35" stroke="url(#purpGlow)" stroke-width="1.5"/>
+        <text x="120" y="162" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="10.5" fill="#f3e8ff" letter-spacing="2">TEAM PROJECT</text>
+        <circle cx="120" cy="194" r="17" fill="#1c103a" stroke="url(#metal)" stroke-width="3.2" stroke-dasharray="5 4"/>
+        <text x="120" y="199" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="url(#goldG)">&lt;/&gt;</text>
+      </svg>
+    </div>
+
+    <h2 class="splashTitle">RISS TEAM PROJECT</h2>
+    <div class="splashSub">Al-Qur'an Digital · AI Assisted</div>
+    <div class="splashDivider"></div>
+
+    <p class="splashMsg">
+      <b>Assalamu'alaikum.</b> Selamat datang di Al-Qur'an Digital karya <b>RISS TEAM PROJECT</b> yang dibangun menggunakan teknologi <b>Artificial Intelligence (AI)</b>.
+    </p>
+
+    <div class="splashQuote">
+      “Sebaik-baik kalian adalah yang mempelajari Al-Qur'an dan mengajarkannya.”<br>
+      <span style="font-style:normal;font-weight:600;color:#f0b44c;">— HR. Bukhari</span>
+    </div>
+
+    <p class="splashMsg">
+      Jangan lupa <b>support</b> kami dengan follow saluran WhatsApp &amp; TikTok RISS. Doa dan dukungan kalian sangat berarti. 🤲
+    </p>
+
+    <div class="splashSupportRow">
+      <button class="splashMiniBtn" onclick="openChannel()">💬 Saluran WA</button>
+      <button class="splashMiniBtn" onclick="openTikTok()">🎵 TikTok</button>
+    </div>
+
+    <button class="splashEnterBtn" onclick="closeSplash()">📖 Mulai Membaca</button>
+  </div>
+</div>
+
+<!-- ================= TAB: AL-QUR'AN ================= -->
+<div id="tabQuran">
+  <div class="appBanner" id="homeBanner">
+    <div class="topRow">
+      <div>
+        <div class="greetSub">Assalamu'alaikum</div>
+        <h1 class="greetTitle">Al-Qur'an Digital</h1>
+      </div>
+      <div class="topActions">
+        <button class="circleBtn" onclick="openSplashAgain()" title="Lihat Poster RISS">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+        </button>
+        <button class="circleBtn" onclick="toggleThemeQuick()" title="Ganti Tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="circleBtn" onclick="openModal('guideModal')" title="Panduan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+        </button>
+        <button class="circleBtn" onclick="openModal('settingsModal')" title="Pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Terakhir Dibaca -->
+    <div class="lastRead" id="lastReadCard" onclick="openLastRead()">
+      <div class="playSquare">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </div>
+      <div class="lastReadInfo">
+        <div class="sub">Terakhir Dibaca</div>
+        <div class="title" id="lastReadText">Al-Fatihah · Ayat 1</div>
+      </div>
+      <div class="chev">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+
+    <!-- Juz Pills -->
+    <div class="juzPills" id="juzPills"></div>
+  </div>
+
+  <div class="container">
+    <div class="searchBox">
+      <input id="searchInput" placeholder="Cari surah..." oninput="renderSurahList()">
+    </div>
+    <div class="sectionMeta" id="surahCountLabel">114 surah</div>
+    <div id="surahList"></div>
+    <div id="juzContainer" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ================= DETAIL SURAH ================= -->
+<div id="detailView" style="display:none;">
+  <div class="detailTop">
+    <button class="backBtn" onclick="closeDetail()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      Kembali
+    </button>
+    <div class="detailTitle" id="detailTitle">Al-Fatihah</div>
+    <div class="fontCtrl">
+      <button onclick="stepFont(-2)">A-</button>
+      <button onclick="stepFont(2)">A+</button>
+    </div>
+  </div>
+  <div class="container" id="detailContent"></div>
+</div>
+
+<!-- ================= TAB: SHOLAT ================= -->
+<div id="tabSholat" style="display:none;">
+  <div class="pageBanner">
+    <div class="kicker">Pengingat Ibadah</div>
+    <h2>Pengingat Sholat</h2>
+  </div>
+  <div class="container">
+    <div class="prayerMeta">JADWAL SHOLAT HARIAN · WIB (UTC+7)</div>
+    <div class="prayerGrid">
+      <div class="prayerCard">
+        <div class="prayerIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M5 10a7 7 0 0 1 14 0H5zM3 14h18M6 18h12M8 21h8"/></svg>
+        </div>
+        <div class="prayerName">SUBUH</div>
+        <div class="prayerTime" id="tSubuh">04:26</div>
+      </div>
+      <div class="prayerCard">
+        <div class="prayerIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        </div>
+        <div class="prayerName">DZUHUR</div>
+        <div class="prayerTime" id="tDzuhur">11:51</div>
+      </div>
+      <div class="prayerCard">
+        <div class="prayerIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 4v1M12 19v1M4 12h1M19 12h1M6.3 6.3l.7.7M17 17l.7.7M17.7 6.3l-.7.7M7 17l-.7.7"/></svg>
+        </div>
+        <div class="prayerName">ASHAR</div>
+        <div class="prayerTime" id="tAshar">15:14</div>
+      </div>
+      <div class="prayerCard">
+        <div class="prayerIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v2M4.93 7.93l1.41 1.41M2 14h20M5 14a7 7 0 0 1 14 0M6 19h12"/></svg>
+        </div>
+        <div class="prayerName">MAGHRIB</div>
+        <div class="prayerTime" id="tMaghrib">17:53</div>
+      </div>
+      <div class="prayerCard">
+        <div class="prayerIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+        <div class="prayerName">ISYA</div>
+        <div class="prayerTime" id="tIsya">19:06</div>
+      </div>
+    </div>
+
+    <div class="sholatPanel">
+      <div class="settingRow">
+        <div>
+          <div class="lbl">Suara Pengingat</div>
+          <div class="sub">Ucapan "Waktunya Sholat"</div>
+        </div>
+        <div class="toggle on" id="soundToggle" onclick="toggleSoundReminder()"></div>
+      </div>
+      <div class="settingRow">
+        <div>
+          <div class="lbl" style="font-size:12px;letter-spacing:.3px;">GANTI AUDIO PENGINGAT</div>
+          <div class="sub">Gunakan suara bawaan</div>
+        </div>
+        <div class="miniBtns">
+          <button class="iconSq" onclick="toast('Audio pengingat diunduh (simulasi)')" title="Unduh">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          </button>
+          <button class="iconSq" onclick="testReminderSound()" title="Putar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="bigAction" onclick="requestNotif()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        AKTIFKAN NOTIFIKASI
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TAB: DEV ================= -->
+<div id="tabDev" style="display:none;">
+  <div class="pageBanner">
+    <div class="kicker">Kenali pembuat situs ini</div>
+    <h2>Developer</h2>
+  </div>
+  <div class="container">
+    <div class="devCard">
+      <div class="avatarLogoWrap">
+        <img id="devLogoImg" src="logo.jpg" alt="RISS TEAM PROJECT" onerror="showFallbackLogo(this)">
+        <svg class="logoFallback" style="display:none" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bgG2" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#2c1559"/><stop offset="65%" stop-color="#140b2c"/><stop offset="100%" stop-color="#07040f"/>
+            </radialGradient>
+            <linearGradient id="metal2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cfc6e6"/>
+              <stop offset="75%" stop-color="#9388b3"/><stop offset="100%" stop-color="#f3eefc"/>
+            </linearGradient>
+            <linearGradient id="purpGlow2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+            <linearGradient id="goldG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe6a3"/><stop offset="100%" stop-color="#c98b2b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="116" fill="url(#bgG2)" stroke="url(#purpGlow2)" stroke-width="5"/>
+          <circle cx="120" cy="120" r="106" fill="none" stroke="url(#metal2)" stroke-width="2.2" stroke-dasharray="14 7"/>
+          <path d="M48 70 C28 105 28 145 50 180" fill="none" stroke="url(#metal2)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M192 70 C212 105 212 145 190 180" fill="none" stroke="url(#metal2)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M86 70 L98 48 L110 66 L120 42 L130 66 L142 48 L154 70 Z" fill="url(#metal2)" stroke="#7c3aed" stroke-width="1.5"/>
+          <circle cx="120" cy="57" r="4.5" fill="#a855f7"/>
+          <text x="120" y="134" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="900" font-size="50" fill="url(#metal2)" stroke="#7c3aed" stroke-width="1.2" letter-spacing="2">RISS</text>
+          <rect x="54" y="148" width="132" height="20" rx="5" fill="#1a0f35" stroke="url(#purpGlow2)" stroke-width="1.5"/>
+          <text x="120" y="162" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="10.5" fill="#f3e8ff" letter-spacing="2">TEAM PROJECT</text>
+          <circle cx="120" cy="194" r="17" fill="#1c103a" stroke="url(#metal2)" stroke-width="3.2" stroke-dasharray="5 4"/>
+          <text x="120" y="199" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="url(#goldG2)">&lt;/&gt;</text>
+        </svg>
+      </div>
+      <div class="devName">RISS TEAM PROJECT</div>
+      <div class="devRole">Pengembang · AI Technology</div>
+      <p class="devDesc">
+        <b>RISS TEAM PROJECT</b> adalah developer yang membangun aplikasi Al-Qur'an Digital ini menggunakan teknologi <b>Artificial Intelligence (AI)</b>. Website ini dibuat agar membaca, mendengarkan, dan mempelajari Al-Qur'an terasa mudah dan nyaman di mana saja.
+        <br><br>
+        <i style="color:var(--accent);">“Teruslah belajar, teruslah berkarya, dan jangan lupa support kami agar semakin banyak manfaat yang bisa dibagikan.”</i>
+      </p>
+    </div>
+
+    <button class="socialBtn primary" onclick="openChannel()">
+      <span class="socialIcon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      IKUTI SALURAN WHATSAPP
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="socialBtn" onclick="openTikTok()">
+      <span class="socialIcon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      </span>
+      <span style="color:var(--accent)">IKUTI TIKTOK</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin:18px 0 8px;">
+      Terima kasih sudah menggunakan RISS TEAM PROJECT. Jangan lupa support &amp; doa restu. 🤲
+    </div>
+
+    <div class="sholatPanel" style="margin-top:8px;">
+      <div class="settingRow" style="border:none;padding:4px 0 10px;">
+        <div>
+          <div class="lbl" style="font-size:13px;">Logo / Poster Aplikasi</div>
+          <div class="sub">Pilih gambar dari perangkat (disimpan lokal)</div>
+        </div>
+        <label class="retryBtn" style="margin-top:0;display:inline-block;cursor:pointer;flex-shrink:0;">
+          Pilih Gambar
+          <input type="file" accept="image/*" style="display:none" onchange="uploadCustomLogo(event)">
+        </label>
+      </div>
+      <div class="settingRow" style="border:none;padding:4px 0 10px;">
+        <div>
+          <div class="lbl" style="font-size:13px;">Menu DEV / Cek API</div>
+          <div class="sub">Multi-source fallback aktif</div>
+        </div>
+        <button class="retryBtn" style="margin-top:0;flex-shrink:0;" onclick="runDevCheck()">Tes Koneksi</button>
+      </div>
+      <div id="devCheckResult" style="font-size:12.5px;line-height:1.7;color:var(--muted);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottomNav" id="bottomNav">
+  <button class="navItem active" onclick="switchMainTab('quran')" id="navQuran">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    ALQURAN
+  </button>
+  <button class="navItem" onclick="switchMainTab('sholat')" id="navSholat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M4 20h16M6 16l3-5 3 4 3-6 3 7"/></svg>
+    SHOLAT
+  </button>
+  <button class="navItem" onclick="switchMainTab('dev')" id="navDev">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+    DEV
+  </button>
+</nav>
+
+<!-- ================= MODAL: PENGATURAN ================= -->
+<div class="overlay" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
+  <div class="modalCard">
+    <div class="modalHead">
+      <h3>Pengaturan Tampilan</h3>
+      <button class="closeX" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div class="optRow">
+      <span>Tema tampilan</span>
+      <button class="selectBtn" onclick="cycleTheme()" id="themeLabelBtn">Ungu / Gelap</button>
+    </div>
+    <div class="optRow">
+      <span>Bahasa</span>
+      <select class="selectBtn" id="langSelect" onchange="changeLanguage(this.value)" style="outline:none;">
+        <option value="id">Indonesia</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="optRow">
+      <span>Ukuran tulisan Arab</span>
+      <div class="sliderWrap">
+        <input type="range" id="fontSlider" min="22" max="42" step="2" value="28" oninput="onFontSlider(this.value)">
+      </div>
+    </div>
+    <div class="optRow">
+      <span id="fontPxLabel">28 px</span>
+      <button class="selectBtn" onclick="resetFontSize()">Atur Ulang</button>
+    </div>
+    <div class="optRow">
+      <span>Tampilkan Terjemahan Indonesia</span>
+      <div class="toggle on" id="toggleId" onclick="toggleTrans('id')"></div>
+    </div>
+    <div class="optRow">
+      <span>Tampilkan Terjemahan English</span>
+      <div class="toggle" id="toggleEn" onclick="toggleTrans('en')"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: PANDUAN ================= -->
+<div class="overlay" id="guideModal" onclick="if(event.target===this)closeModal('guideModal')">
+  <div class="modalCard">
+    <div class="modalHead">
+      <h3>Panduan Membaca Al-Qur'an</h3>
+      <button class="closeX" onclick="closeModal('guideModal')">✕</button>
+    </div>
+    <div class="guideCard"><h4>1. Pilih surah</h4><p>Gunakan kolom pencarian atau daftar surah. Ketuk surah untuk membuka halaman bacaan.</p></div>
+    <div class="guideCard"><h4>2. Kenali tampilan ayat</h4><p>Teks Arab berada di bagian atas, latin sebagai bantuan pelafalan, dan terjemahan Indonesia di bawahnya.</p></div>
+    <div class="guideCard"><h4>3. Dengarkan tilawah</h4><p>Tekan tombol putar pada pemutar audio untuk mendengarkan satu surah, atau tombol audio pada ayat untuk mendengar ayat tersebut.</p></div>
+    <div class="guideCard"><h4>4. Atur ukuran tulisan</h4><p>Gunakan tombol A- dan A+ di halaman bacaan untuk mengecilkan atau membesarkan tulisan Arab.</p></div>
+    <div class="guideCard"><h4>5. Belajar tajwid</h4><p>Latin hanya bantuan awal. Untuk makhraj dan tajwid yang tepat, dengarkan guru/ustaz atau qari dan ikuti mushaf yang tepercaya.</p></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- data surah statis ---------- */
+const raw = `1|Al-Fatihah|الْفَاتِحَةِ|Pembukaan|7|M
+2|Al-Baqarah|الْبَقَرَةِ|Sapi Betina|286|MD
+3|Ali 'Imran|آلِ عِمْرَانَ|Keluarga Imran|200|MD
+4|An-Nisa|النِّسَاءِ|Wanita|176|MD
+5|Al-Ma'idah|الْمَائِدَةِ|Hidangan|120|MD
+6|Al-An'am|الْأَنْعَامِ|Binatang Ternak|165|M
+7|Al-A'raf|الْأَعْرَافِ|Tempat Tertinggi|206|M
+8|Al-Anfal|الْأَنْفَالِ|Rampasan Perang|75|MD
+9|At-Taubah|التَّوْبَةِ|Pengampunan|129|MD
+10|Yunus|يُونُسَ|Nabi Yunus|109|M
+11|Hud|هُودٍ|Nabi Hud|123|M
+12|Yusuf|يُوسُفَ|Nabi Yusuf|111|M
+13|Ar-Ra'd|الرَّعْدِ|Guruh|43|MD
+14|Ibrahim|إِبْرَاهِيمَ|Nabi Ibrahim|52|M
+15|Al-Hijr|الْحِجْرِ|Gunung Hijr|99|M
+16|An-Nahl|النَّحْلِ|Lebah|128|M
+17|Al-Isra|الْإِسْرَاءِ|Perjalanan Malam|111|M
+18|Al-Kahf|الْكَهْفِ|Gua|110|M
+19|Maryam|مَرْيَمَ|Maryam|98|M
+20|Taha|طه|Thaha|135|M
+21|Al-Anbiya|الْأَنْبِيَاءِ|Para Nabi|112|M
+22|Al-Hajj|الْحَجِّ|Haji|78|MD
+23|Al-Mu'minun|الْمُؤْمِنُونَ|Orang-orang Mukmin|118|M
+24|An-Nur|النُّورِ|Cahaya|64|MD
+25|Al-Furqan|الْفُرْقَانِ|Pembeda|77|M
+26|Asy-Syu'ara|الشُّعَرَاءِ|Para Penyair|227|M
+27|An-Naml|النَّمْلِ|Semut|93|M
+28|Al-Qasas|الْقَصَصِ|Kisah-kisah|88|M
+29|Al-'Ankabut|الْعَنْكَبُوتِ|Laba-laba|69|M
+30|Ar-Rum|الرُّومِ|Bangsa Romawi|60|M
+31|Luqman|لُقْمَانَ|Luqman|34|M
+32|As-Sajdah|السَّجْدَةِ|Sujud|30|M
+33|Al-Ahzab|الْأَحْزَابِ|Golongan yang Bersekutu|73|MD
+34|Saba'|سَبَإٍ|Kaum Saba'|54|M
+35|Fatir|فَاطِرٍ|Pencipta|45|M
+36|Yasin|يس|Yasin|83|M
+37|As-Saffat|الصَّافَّاتِ|Yang Bersaf-saf|182|M
+38|Sad|ص|Shad|88|M
+39|Az-Zumar|الزُّمَرِ|Rombongan|75|M
+40|Ghafir|غَافِرٍ|Yang Mengampuni|85|M
+41|Fussilat|فُصِّلَتْ|Yang Dijelaskan|54|M
+42|Asy-Syura|الشُّورَى|Musyawarah|53|M
+43|Az-Zukhruf|الزُّخْرُفِ|Perhiasan|89|M
+44|Ad-Dukhan|الدُّخَانِ|Kabut|59|M
+45|Al-Jasiyah|الْجَاثِيَةِ|Yang Berlutut|37|M
+46|Al-Ahqaf|الْأَحْقَافِ|Bukit-bukit Pasir|35|M
+47|Muhammad|مُحَمَّدٍ|Nabi Muhammad|38|MD
+48|Al-Fath|الْفَتْحِ|Kemenangan|29|MD
+49|Al-Hujurat|الْحُجُرَاتِ|Kamar-kamar|18|MD
+50|Qaf|ق|Qaf|45|M
+51|Az-Zariyat|الذَّارِيَاتِ|Angin yang Menerbangkan|60|M
+52|At-Tur|الطُّورِ|Bukit Tursina|49|M
+53|An-Najm|النَّجْمِ|Bintang|62|M
+54|Al-Qamar|الْقَمَرِ|Bulan|55|M
+55|Ar-Rahman|الرَّحْمَٰنِ|Yang Maha Pengasih|78|MD
+56|Al-Waqi'ah|الْوَاقِعَةِ|Hari Kiamat|96|M
+57|Al-Hadid|الْحَدِيدِ|Besi|29|MD
+58|Al-Mujadilah|الْمُجَادَلَةِ|Wanita yang Mengajukan Gugatan|22|MD
+59|Al-Hasyr|الْحَشْرِ|Pengusiran|24|MD
+60|Al-Mumtahanah|الْمُمْتَحَنَةِ|Wanita yang Diuji|13|MD
+61|As-Saff|الصَّفِّ|Barisan|14|MD
+62|Al-Jumu'ah|الْجُمُعَةِ|Hari Jumat|11|MD
+63|Al-Munafiqun|الْمُنَافِقُونَ|Orang-orang Munafik|11|MD
+64|At-Tagabun|التَّغَابُنِ|Hari Ditampakkan Kesalahan|18|MD
+65|At-Talaq|الطَّلَاقِ|Talak|12|MD
+66|At-Tahrim|التَّحْرِيمِ|Mengharamkan|12|MD
+67|Al-Mulk|الْمُلْكِ|Kerajaan|30|M
+68|Al-Qalam|الْقَلَمِ|Pena|52|M
+69|Al-Haqqah|الْحَاقَّةِ|Hari Kiamat|52|M
+70|Al-Ma'arij|الْمَعَارِجِ|Tempat Naik|44|M
+71|Nuh|نُوحٍ|Nabi Nuh|28|M
+72|Al-Jinn|الْجِنِّ|Jin|28|M
+73|Al-Muzzammil|الْمُزَّمِّلِ|Orang yang Berselimut|20|M
+74|Al-Muddassir|الْمُدَّثِّرِ|Orang yang Berkemul|56|M
+75|Al-Qiyamah|الْقِيَامَةِ|Hari Kiamat|40|M
+76|Al-Insan|الْإِنْسَانِ|Manusia|31|MD
+77|Al-Mursalat|الْمُرْسَلَاتِ|Malaikat yang Diutus|50|M
+78|An-Naba|النَّبَإِ|Berita Besar|40|M
+79|An-Nazi'at|النَّازِعَاتِ|Malaikat yang Mencabut|46|M
+80|'Abasa|عَبَسَ|Bermuka Masam|42|M
+81|At-Takwir|التَّكْوِيرِ|Menggulung|29|M
+82|Al-Infitar|الْإِنْفِطَارِ|Terbelah|19|M
+83|Al-Mutaffifin|الْمُطَفِّفِينَ|Orang yang Curang|36|M
+84|Al-Insyiqaq|الْإِنْشِقَاقِ|Terbelah|25|M
+85|Al-Buruj|الْبُرُوجِ|Gugusan Bintang|22|M
+86|At-Tariq|الطَّارِقِ|Yang Datang di Malam Hari|17|M
+87|Al-A'la|الْأَعْلَى|Yang Paling Tinggi|19|M
+88|Al-Gasyiyah|الْغَاشِيَةِ|Hari Kiamat|26|M
+89|Al-Fajr|الْفَجْرِ|Fajar|30|M
+90|Al-Balad|الْبَلَدِ|Negeri|20|M
+91|Asy-Syams|الشَّمْسِ|Matahari|15|M
+92|Al-Lail|اللَّيْلِ|Malam|21|M
+93|Ad-Duha|الضُّحَى|Waktu Duha|11|M
+94|Asy-Syarh|الشَّرْحِ|Melapangkan|8|M
+95|At-Tin|التِّينِ|Buah Tin|8|M
+96|Al-'Alaq|الْعَلَقِ|Segumpal Darah|19|M
+97|Al-Qadr|الْقَدْرِ|Kemuliaan|5|M
+98|Al-Bayyinah|الْبَيِّنَةِ|Bukti Nyata|8|MD
+99|Az-Zalzalah|الزَّلْزَلَةِ|Guncangan|8|MD
+100|Al-'Adiyat|الْعَادِيَاتِ|Kuda Perang yang Berlari Kencang|11|M
+101|Al-Qari'ah|الْقَارِعَةِ|Hari Kiamat|11|M
+102|At-Takasur|التَّكَاثُرِ|Bermegah-megahan|8|M
+103|Al-'Asr|الْعَصْرِ|Masa|3|M
+104|Al-Humazah|الْهُمَزَةِ|Pengumpat|9|M
+105|Al-Fil|الْفِيلِ|Gajah|5|M
+106|Quraisy|قُرَيْشٍ|Suku Quraisy|4|M
+107|Al-Ma'un|الْمَاعُونِ|Barang-barang yang Berguna|7|M
+108|Al-Kautsar|الْكَوْثَرِ|Nikmat yang Banyak|3|M
+109|Al-Kafirun|الْكَافِرُونَ|Orang-orang Kafir|6|M
+110|An-Nasr|النَّصْرِ|Pertolongan|3|MD
+111|Al-Lahab|اللَّهَبِ|Gejolak Api|5|M
+112|Al-Ikhlas|الْإِخْلَاصِ|Ikhlas|4|M
+113|Al-Falaq|الْفَلَقِ|Waktu Subuh|5|M
+114|An-Nas|النَّاسِ|Umat Manusia|6|M`;
+const surahs = raw.trim().split("\n").map(l=>{
+  const p = l.split("|");
+  return {no:+p[0], latin:p[1], arabic:p[2], meaning:p[3], ayat:+p[4], place:p[5]};
+});
+const placeLabel = p => p==="M" ? "Makkiyah" : "Madaniyah";
+
+/* ---------- state ---------- */
+let pref = {
+  theme:"dark", lang:"id", size:28, showId:true, showEn:false, sound:true,
+  favs:[], favSurahs:[1], lastRead:{s:1,a:1,name:"Al-Fatihah"}, customLogo:""
+};
+try{
+  const s = localStorage.getItem("riss_quran_pref_v3");
+  if(s) pref = Object.assign(pref, JSON.parse(s));
+}catch(e){}
+function savePref(){ try{ localStorage.setItem("riss_quran_pref_v3", JSON.stringify(pref)); }catch(e){} }
+
+/* ---------- logo ---------- */
+function showFallbackLogo(img){
+  img.style.display = "none";
+  const svg = img.nextElementSibling;
+  if(svg && svg.classList.contains("logoFallback")) svg.style.display = "block";
+}
+function applyCustomLogo(){
+  [document.getElementById("splashLogoImg"), document.getElementById("devLogoImg")].forEach(img=>{
+    if(!img) return;
+    const svg = img.nextElementSibling;
+    if(pref.customLogo){
+      img.src = pref.customLogo;
+      img.style.display = "block";
+      if(svg) svg.style.display = "none";
+    }else{
+      img.src = "logo.jpg";
+    }
+  });
+}
+function uploadCustomLogo(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = e=>{
+    pref.customLogo = e.target.result;
+    savePref(); applyCustomLogo();
+    toast("Logo/poster berhasil diganti!");
+  };
+  r.readAsDataURL(f);
+}
+
+/* ---------- splash ---------- */
+function closeSplash(){
+  const s = document.getElementById("splashOverlay");
+  s.classList.add("hide");
+  setTimeout(()=>{ s.style.display = "none"; }, 320);
+}
+function openSplashAgain(){
+  const s = document.getElementById("splashOverlay");
+  s.style.display = "flex";
+  s.scrollTop = 0;
+  requestAnimationFrame(()=>s.classList.remove("hide"));
+}
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  const isLight = pref.theme === "light";
+  document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+  document.documentElement.style.setProperty("--arabSize", pref.size + "px");
+  document.getElementById("fontSlider").value = pref.size;
+  document.getElementById("fontPxLabel").textContent = pref.size + " px";
+  document.getElementById("themeLabelBtn").textContent = isLight ? "Krem / Terang" : "Ungu / Gelap";
+  document.getElementById("toggleId").classList.toggle("on", pref.showId);
+  document.getElementById("toggleEn").classList.toggle("on", pref.showEn);
+  document.getElementById("langSelect").value = pref.lang;
+  document.getElementById("soundToggle").classList.toggle("on", pref.sound);
+}
+function toggleThemeQuick(){
+  pref.theme = pref.theme === "light" ? "dark" : "light";
+  savePref(); applyTheme();
+  toast(pref.theme === "light" ? "Tema Terang aktif" : "Tema Gelap aktif");
+}
+function cycleTheme(){
+  pref.theme = pref.theme === "light" ? "dark" : "light";
+  savePref(); applyTheme();
+  toast(pref.theme === "light" ? "Tema Terang aktif" : "Tema Gelap aktif");
+}
+function onFontSlider(v){
+  pref.size = +v;
+  document.documentElement.style.setProperty("--arabSize", pref.size + "px");
+  document.getElementById("fontPxLabel").textContent = pref.size + " px";
+  savePref();
+}
+function stepFont(delta){
+  pref.size = Math.min(42, Math.max(22, pref.size + delta));
+  savePref(); applyTheme();
+  if(current) renderAyatDetail();
+}
+function resetFontSize(){
+  pref.size = 28; savePref(); applyTheme();
+  if(current) renderAyatDetail();
+  toast("Ukuran tulisan diatur ulang ke 28 px");
+}
+function toggleTrans(lang){
+  if(lang==="id") pref.showId = !pref.showId;
+  else pref.showEn = !pref.showEn;
+  savePref(); applyTheme();
+  if(current) renderAyatDetail();
+}
+function changeLanguage(v){
+  pref.lang = v;
+  pref.showEn = (v === "en");
+  savePref(); applyTheme();
+  if(current) renderAyatDetail();
+  toast(v === "en" ? "Language: English" : "Bahasa: Indonesia");
+}
+
+/* ---------- modal & toast ---------- */
+function openModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+
+/* ---------- links ---------- */
+function openTikTok(){ window.open("https://www.tiktok.com/@prsty_.45?_r=1&_t=ZS-9CNL36FCJNP","_blank","noopener"); }
+function openChannel(){ window.open("https://whatsapp.com/channel/0029VbA0QvK3mFY28GwRT90H","_blank","noopener"); }
+
+/* ---------- main nav ---------- */
+function switchMainTab(tab){
+  document.getElementById("detailView").style.display = "none";
+  ["quran","sholat","dev"].forEach(t=>{
+    document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).style.display = t===tab ? "block" : "none";
+  });
+  document.getElementById("navQuran").classList.toggle("active", tab==="quran");
+  document.getElementById("navSholat").classList.toggle("active", tab==="sholat");
+  document.getElementById("navDev").classList.toggle("active", tab==="dev");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* ---------- last read ---------- */
+function renderLastRead(){
+  const lr = pref.lastRead || {s:1,a:1,name:"Al-Fatihah"};
+  document.getElementById("lastReadText").textContent = `${lr.name} · Ayat ${lr.a}`;
+}
+function updateLastRead(s,a){
+  pref.lastRead = {s,a,name: surahs.find(x=>x.no===s)?.latin || ("Surah "+s)};
+  savePref(); renderLastRead();
+}
+function openLastRead(){
+  const lr = pref.lastRead || {s:1,a:1};
+  openSurah(lr.s, lr.a);
+}
+
+/* ---------- juz pills ---------- */
+let activeJuz = 0;
+function renderJuzPills(){
+  const box = document.getElementById("juzPills");
+  const items = [{v:0,l:"Semua"}, ...Array.from({length:30},(_,i)=>({v:i+1,l:"Juz "+(i+1)}))];
+  box.innerHTML = items.map(it=>`<button class="pill ${activeJuz===it.v?'active':''}" onclick="selectJuz(${it.v})">${it.l}</button>`).join("");
+}
+function selectJuz(n){
+  activeJuz = n; renderJuzPills();
+  if(n === 0){
+    document.getElementById("juzContainer").style.display = "none";
+    document.getElementById("surahList").style.display = "block";
+    document.getElementById("surahCountLabel").style.display = "block";
+    renderSurahList();
+  }else{
+    document.getElementById("surahList").style.display = "none";
+    document.getElementById("surahCountLabel").style.display = "none";
+    loadJuz(n);
+  }
+}
+
+/* ============================================================
+   MULTI-SOURCE API FALLBACK + AUDIO FALLBACK
+   ============================================================ */
+async function fetchWithTimeout(url, ms = 9000){
+  const ctrl = new AbortController();
+  const tm = setTimeout(()=>ctrl.abort(), ms);
+  try{
+    const r = await fetch(url, {signal: ctrl.signal});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  }finally{ clearTimeout(tm); }
+}
+
+function everyAyahAudio(surahNo, ayahNo){
+  return `https://everyayah.com/data/Alafasy_128kbps/${String(surahNo).padStart(3,"0")}${String(ayahNo).padStart(3,"0")}.mp3`;
+}
+
+async function fetchEquranSurah(no){
+  const [eq, tf, en, au] = await Promise.allSettled([
+    fetchWithTimeout(`https://equran.id/api/v2/surat/${no}`),
+    fetchWithTimeout(`https://equran.id/api/v2/tafsir/${no}`),
+    fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${no}/en.sahih`),
+    fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${no}/ar.alafasy`)
+  ]);
+  if(eq.status !== "fulfilled" || !eq.value?.data?.ayat) throw new Error("equran gagal");
+  const base = eq.value.data.ayat;
+  const tfList = (tf.status === "fulfilled" && tf.value?.data?.tafsir) ? tf.value.data.tafsir : [];
+  const enList = (en.status === "fulfilled" && en.value?.data?.ayahs) ? en.value.data.ayahs : [];
+  const auList = (au.status === "fulfilled" && au.value?.data?.ayahs) ? au.value.data.ayahs : [];
+  return base.map((a,i)=>({
+    no: a.nomorAyat,
+    arabic: a.teksArab,
+    latin: a.teksLatin || "",
+    id: a.teksIndonesia || "",
+    en: enList[i]?.text || "",
+    audio: auList[i]?.audio || everyAyahAudio(no, a.nomorAyat),
+    tafsir: tfList[i]?.teks || ""
+  }));
+}
+
+async function fetchAlquranCloudSurah(no){
+  const [ar, en, au] = await Promise.allSettled([
+    fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${no}/quran-uthmani`),
+    fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${no}/en.sahih`),
+    fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${no}/ar.alafasy`)
+  ]);
+  if(ar.status !== "fulfilled" || !ar.value?.data?.ayahs) throw new Error("alquran.cloud gagal");
+  const arList = ar.value.data.ayahs;
+  const enList = (en.status === "fulfilled" && en.value?.data?.ayahs) ? en.value.data.ayahs : [];
+  const auList = (au.status === "fulfilled" && au.value?.data?.ayahs) ? au.value.data.ayahs : [];
+  return arList.map((a,i)=>({
+    no: a.numberInSurah,
+    arabic: a.text,
+    latin: "",
+    id: "",
+    en: enList[i]?.text || "",
+    audio: auList[i]?.audio || everyAyahAudio(no, a.numberInSurah),
+    tafsir: ""
+  }));
+}
+
+async function fetchQuranApiPagesSurah(no){
+  const data = await fetchWithTimeout(`https://quranapi.pages.dev/api/${no}.json`);
+  if(!data || !Array.isArray(data.arabic1)) throw new Error("quranapi gagal");
+  const arabic = data.arabic1;
+  const english = Array.isArray(data.english) ? data.english : [];
+  return arabic.map((txt,i)=>({
+    no: i + 1,
+    arabic: txt,
+    latin: "",
+    id: "",
+    en: english[i] || "",
+    audio: everyAyahAudio(no, i + 1),
+    tafsir: ""
+  }));
+}
+
+async function fetchQuranComSurah(no){
+  const [ar, en] = await Promise.allSettled([
+    fetchWithTimeout(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${no}`),
+    fetchWithTimeout(`https://api.quran.com/api/v4/quran/translations/20?chapter_number=${no}`)
+  ]);
+  if(ar.status !== "fulfilled" || !ar.value?.verses) throw new Error("quran.com gagal");
+  const arList = ar.value.verses;
+  const enList = (en.status === "fulfilled" && en.value?.translations) ? en.value.translations : [];
+  return arList.map((a,i)=>({
+    no: a.verse_key ? +a.verse_key.split(":")[1] : i + 1,
+    arabic: a.text_uthmani || "",
+    latin: "",
+    id: "",
+    en: enList[i]?.text || "",
+    audio: everyAyahAudio(no, a.verse_key ? +a.verse_key.split(":")[1] : i + 1),
+    tafsir: ""
+  }));
+}
+
+async function loadSurahData(no){
+  const sources = [
+    {name:"equran.id", fn:fetchEquranSurah},
+    {name:"alquran.cloud", fn:fetchAlquranCloudSurah},
+    {name:"quranapi.pages.dev", fn:fetchQuranApiPagesSurah},
+    {name:"quran.com", fn:fetchQuranComSurah}
+  ];
+  let lastErr = null;
+  for(const src of sources){
+    try{
+      const ayat = await src.fn(no);
+      if(ayat && ayat.length){
+        console.log("[Quran] sukses via", src.name);
+        return ayat;
+      }
+    }catch(e){
+      lastErr = e;
+      console.warn("[Quran] gagal via", src.name, e.message);
+    }
+  }
+  throw lastErr || new Error("Semua sumber gagal");
+}
+
+async function fetchJuzData(n){
+  try{
+    const j = await fetchWithTimeout(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`);
+    if(j?.data?.ayahs) return j.data.ayahs;
+  }catch(e){ console.warn("juz alquran.cloud gagal", e); }
+
+  const j2 = await fetchWithTimeout(`https://api.quran.com/api/v4/juzs/${n}`);
+  if(!j2?.juzs?.[0]?.verse_mapping) throw new Error("juz fallback gagal");
+  const mapping = j2.juzs[0].verse_mapping;
+  const ayahs = [];
+  for(const [surahStr, range] of Object.entries(mapping)){
+    const surahNo = +surahStr;
+    const [from, to] = range.split("-").map(Number);
+    for(let v = from; v <= to; v++){
+      ayahs.push({surah:{number:surahNo}, numberInSurah:v});
+    }
+  }
+  return ayahs;
+}
+
+async function loadJuz(n){
+  const c = document.getElementById("juzContainer");
+  c.style.display = "block";
+  c.innerHTML = `<div class="loading">Memuat Juz ${n}...</div>`;
+  try{
+    const ayahs = await fetchJuzData(n);
+    const groups = [];
+    ayahs.forEach(a=>{
+      const last = groups[groups.length-1];
+      if(last && last.surah === a.surah.number){
+        last.to = a.numberInSurah;
+      }else{
+        groups.push({surah:a.surah.number, name:a.surah.englishName || ("Surah "+a.surah.number), from:a.numberInSurah, to:a.numberInSurah});
+      }
+    });
+    c.innerHTML = `<div class="sectionMeta">Juz ${n} · ${groups.length} bagian surah</div>` + groups.map(g=>{
+      const s = surahs.find(x=>x.no===g.surah);
+      return `<div class="segItem" onclick="openSurah(${g.surah},${g.from})">
+        <div><b>${s ? s.latin : g.name}</b> <span style="color:var(--muted);font-size:12px;">ayat ${g.from}–${g.to}</span></div>
+        <span style="color:var(--muted);">›</span>
+      </div>`;
+    }).join("");
+  }catch(e){
+    c.innerHTML = `<div class="err">Gagal memuat Juz (cek koneksi).<br><button class="retryBtn" onclick="loadJuz(${n})">Coba lagi</button></div>`;
+  }
+}
+
+/* ---------- detail surah ---------- */
+let current = null;
+let audioEl = new Audio();
+let audioBtnActive = null;
+const cache = {};
+
+async function openSurah(no, scrollAyah){
+  document.getElementById("tabQuran").style.display = "none";
+  document.getElementById("tabSholat").style.display = "none";
+  document.getElementById("tabDev").style.display = "none";
+  document.getElementById("detailView").style.display = "block";
+  const s = surahs.find(x=>x.no === no);
+  document.getElementById("detailTitle").textContent = s.latin;
+  const dv = document.getElementById("detailContent");
+  dv.innerHTML = `
+    <div class="surahHead">
+      <div class="arabBig">سُورَةُ ${s.arabic}</div>
+      <div class="sub">${s.meaning} · ${s.ayat} ayat · ${placeLabel(s.place)}</div>
+    </div>
+    <div class="loading">Memuat ayat...</div>`;
+  window.scrollTo({top:0, behavior:"instant"});
+
+  if(cache[no]){
+    current = cache[no];
+    renderAyatDetail(scrollAyah);
+    updateLastRead(no, scrollAyah || 1);
+    return;
+  }
+  try{
+    const ayatArr = await loadSurahData(no);
+    current = {no, ayat: ayatArr};
+    cache[no] = current;
+    renderAyatDetail(scrollAyah);
+    updateLastRead(no, scrollAyah || 1);
+  }catch(e){
+    dv.innerHTML = `
+      <div class="surahHead">
+        <div class="arabBig">سُورَةُ ${s.arabic}</div>
+        <div class="sub">${s.meaning} · ${s.ayat} ayat</div>
+      </div>
+      <div class="err">
+        Semua sumber API gagal dimuat. Cek koneksi lalu coba lagi.
+        <br>
+        <button class="retryBtn" onclick="delete cache[${no}];openSurah(${no})">Coba lagi</button>
+      </div>`;
+  }
+}
+
+function renderAyatDetail(scrollAyah){
+  const s = surahs.find(x=>x.no === current.no);
+  const dv = document.getElementById("detailContent");
+  let html = `
+    <div class="surahHead">
+      <div class="arabBig">سُورَةُ ${s.arabic}</div>
+      <div class="sub">${s.meaning} · ${s.ayat} ayat · ${placeLabel(s.place)}</div>
+    </div>`;
+  if(current.no !== 1 && current.no !== 9){
+    html += `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+  }
+  current.ayat.forEach(a=>{
+    const favOn = isFav(current.no, a.no);
+    const audioUrl = a.audio || everyAyahAudio(current.no, a.no);
+    html += `<div class="ayatCard" id="ayah_${a.no}">
+      <div class="ayatTop">
+        <div class="ayatNo">${a.no}</div>
+        <div class="ayatActions">
+          <button onclick="playAudio('${audioUrl}', this)" title="Putar">🔊</button>
+          <button onclick='copyAyat(${JSON.stringify(a.arabic)},${JSON.stringify(a.id || "")})' title="Salin">📋</button>
+          <button class="${favOn?'on':''}" data-fav="${current.no}_${a.no}" onclick='toggleFav(${current.no},${a.no},${JSON.stringify(a.arabic)},${JSON.stringify(a.id || "")})' title="Favorit">★</button>
+        </div>
+      </div>
+      <div class="arabic">${a.arabic}</div>
+      ${a.latin ? `<div class="latin">${a.latin}</div>` : ""}
+      ${pref.showId && a.id ? `<div class="translation">${a.id}</div>` : ""}
+      ${pref.showEn && a.en ? `<div class="translation en">${a.en}</div>` : ""}
+      ${a.tafsir ? `<button class="tafsirBtn" onclick="this.nextElementSibling.classList.toggle('show')">Lihat Tafsir</button><div class="tafsirBox">${a.tafsir}</div>` : ""}
+    </div>`;
+  });
+  dv.innerHTML = html;
+
+  if(scrollAyah){
+    const el = document.getElementById("ayah_" + scrollAyah);
+    if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth", block:"start"}), 120);
+  }
+}
+
+function closeDetail(){
+  document.getElementById("detailView").style.display = "none";
+  document.getElementById("tabQuran").style.display = "block";
+  switchMainTab("quran");
+}
+
+function playAudio(url, btn){
+  if(audioBtnActive && audioBtnActive !== btn) audioBtnActive.textContent = "🔊";
+  if(audioEl.src === url && !audioEl.paused){
+    audioEl.pause();
+    btn.textContent = "🔊";
+    audioBtnActive = null;
+    return;
+  }
+  audioEl.src = url;
+  audioEl.play().catch(()=>toast("Audio gagal diputar"));
+  btn.textContent = "⏸";
+  audioBtnActive = btn;
+  audioEl.onended = ()=>{
+    btn.textContent = "🔊";
+    audioBtnActive = null;
+  };
+}
+
+function copyAyat(arabic, translation){
+  const text = arabic + (translation ? ("\n" + translation) : "");
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>toast("Ayat disalin")).catch(()=>toast("Gagal menyalin"));
+  }else{
+    toast("Gagal menyalin");
+  }
+}
+
+/* ---------- surah list ---------- */
+function isSurahFav(no){ return (pref.favSurahs || []).includes(no); }
+function toggleSurahFav(no, ev){
+  if(ev) ev.stopPropagation();
+  const arr = pref.favSurahs || [];
+  const i = arr.indexOf(no);
+  if(i > -1) arr.splice(i,1); else arr.push(no);
+  pref.favSurahs = arr;
+  savePref();
+  renderSurahList();
+  toast(i > -1 ? "Surah dihapus dari favorit" : "Surah ditandai favorit");
+}
+
+function renderSurahList(){
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = document.getElementById("surahList");
+  const filtered = surahs.filter(s =>
+    !q ||
+    s.latin.toLowerCase().includes(q) ||
+    s.meaning.toLowerCase().includes(q) ||
+    String(s.no) === q
+  );
+  document.getElementById("surahCountLabel").textContent = filtered.length + " surah";
+  if(!filtered.length){
+    list.innerHTML = `<div class="empty">Surah tidak ditemukan.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(s=>{
+    const fav = isSurahFav(s.no);
+    const placeClass = s.place === "M" ? "makki" : "madani";
+    return `<div class="surahCard" onclick="openSurah(${s.no})">
+      <div class="surahNum">${s.no}</div>
+      <div class="surahMid">
+        <div class="surahLatin">${s.latin}</div>
+        <div class="surahMeaning">${s.meaning}</div>
+        <div class="surahBadges">
+          <span class="badge ${placeClass}">${placeLabel(s.place)}</span>
+          <span class="badge">${s.ayat} Ayat</span>
+        </div>
+      </div>
+      <div class="surahRight">
+        <div class="surahArab">سُورَةُ ${s.arabic}</div>
+        <button class="starBtn ${fav?'on':''}" onclick="toggleSurahFav(${s.no}, event)" title="Favorit">${fav ? '★' : '☆'}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- favorites ayat ---------- */
+function isFav(s,a){ return (pref.favs || []).some(f=>f.s===s && f.a===a); }
+function toggleFav(s,a,text,tr){
+  const arr = pref.favs || [];
+  const i = arr.findIndex(f=>f.s===s && f.a===a);
+  if(i > -1) arr.splice(i,1);
+  else arr.push({s,a,text,tr,t:Date.now()});
+  pref.favs = arr;
+  savePref();
+  toast(i > -1 ? "Dihapus dari favorit" : "Ditambah ke favorit");
+  document.querySelectorAll(`[data-fav="${s}_${a}"]`).forEach(b=>{
+    b.classList.toggle("on", i === -1);
+  });
+}
+
+/* ---------- sholat ---------- */
+function toggleSoundReminder(){
+  pref.sound = !pref.sound;
+  savePref(); applyTheme();
+  toast(pref.sound ? "Suara pengingat aktif" : "Suara pengingat dimatikan");
+}
+function testReminderSound(){
+  if(!pref.sound){ toast("Aktifkan suara pengingat dulu"); return; }
+  try{
+    const u = new SpeechSynthesisUtterance("Waktunya Sholat");
+    u.lang = "id-ID";
+    speechSynthesis.speak(u);
+    toast("Memutar suara pengingat...");
+  }catch(e){
+    toast("Browser tidak mendukung suara pengingat");
+  }
+}
+function requestNotif(){
+  if(!("Notification" in window)){
+    toast("Browser tidak mendukung notifikasi");
+    return;
+  }
+  Notification.requestPermission().then(p=>{
+    if(p === "granted"){
+      toast("Notifikasi sholat diaktifkan");
+      new Notification("Pengingat Sholat", {body:"Notifikasi sholat berhasil diaktifkan."});
+    }else{
+      toast("Izin notifikasi ditolak");
+    }
+  });
+}
+
+async function loadPrayerTimes(){
+  try{
+    const r = await fetchWithTimeout("https://api.aladhan.com/v1/timingsByCity?city=Jakarta&country=Indonesia&method=11", 8000);
+    const t = r.data.timings;
+    const cut = s => s.split(" ")[0];
+    if(t){
+      document.getElementById("tSubuh").textContent = cut(t.Fajr);
+      document.getElementById("tDzuhur").textContent = cut(t.Dhuhr);
+      document.getElementById("tAshar").textContent = cut(t.Asr);
+      document.getElementById("tMaghrib").textContent = cut(t.Maghrib);
+      document.getElementById("tIsya").textContent = cut(t.Isha);
+    }
+  }catch(e){ /* pakai default */ }
+}
+
+/* ---------- dev check ---------- */
+async function runDevCheck(){
+  const box = document.getElementById("devCheckResult");
+  box.innerHTML = "Mengecek multi-source API...";
+  const tests = [
+    ["equran.id", "https://equran.id/api/v2/surat/1"],
+    ["alquran.cloud", "https://api.alquran.cloud/v1/surah/1/en.sahih"],
+    ["quranapi.pages.dev", "https://quranapi.pages.dev/api/1.json"],
+    ["quran.com v4", "https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=1"],
+    ["EveryAyah audio", "https://everyayah.com/data/Alafasy_128kbps/001001.mp3"]
+  ];
+  const out = [];
+  for(const [name, url] of tests){
+    const t0 = performance.now();
+    try{
+      await fetchWithTimeout(url, 7000);
+      out.push(`✅ ${name} — ${Math.round(performance.now()-t0)}ms`);
+    }catch(e){
+      out.push(`❌ ${name} — gagal`);
+    }
+  }
+  box.innerHTML = out.join("<br>");
+}
+
+/* ---------- init ---------- */
+applyTheme();
+applyCustomLogo();
+renderLastRead();
+renderJuzPills();
+renderSurahList();
+loadPrayerTimes();
+</script>
+</body>
+</html>
